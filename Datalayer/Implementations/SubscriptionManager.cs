@@ -48,7 +48,7 @@ namespace Datalayer.Implementations
                 {
                     using var dbConnection = await OpenConnectionAsync();
                     var resi = await _repository.GetListAsync<SubscriptionPlan>(dbConnection,
-                        "Select * from SubscriptionPlan", CommandType.Text);
+                        "Select * from SubscriptionPlan where IsActive = 1", CommandType.Text);
 
                     if (resi.Any())
                     {
