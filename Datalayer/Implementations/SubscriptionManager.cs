@@ -44,8 +44,9 @@ namespace Datalayer.Implementations
         {
             try
             {
-                if (!_memoryCache.TryGetValue("SubscriptionPlans", out ResponseHandler<SubscriptionPlan> subsPlan))
-                {
+                ResponseHandler<SubscriptionPlan> subsPlan = null;
+                //if (!_memoryCache.TryGetValue("SubscriptionPlans", out ResponseHandler<SubscriptionPlan> subsPlan))
+                //{
                     using var dbConnection = await OpenConnectionAsync();
                     var resi = await _repository.GetListAsync<SubscriptionPlan>(dbConnection,
                         "Select * from SubscriptionPlan where IsActive = 1", CommandType.Text);
@@ -58,9 +59,10 @@ namespace Datalayer.Implementations
                 StatusCode = (int)HttpStatusCode.OK,
                 Message = "Successful",
                 Result = resi
-                        });                    
+                        });
 
-                        await _memoryCacheManager.SetCache("SubscriptionPlans", subsPlan);
+                        //await _memoryCacheManager.SetCache("SubscriptionPlans", subsPlan);
+                        return await Task.FromResult(subsPlan);
                     }
                     else
                     {
@@ -70,9 +72,9 @@ namespace Datalayer.Implementations
                 Message = "Record not found"
                         });
                     }
-                }
+                //}
 
-                return await Task.FromResult(subsPlan);
+                //return await Task.FromResult(subsPlan);
 
             }
             catch (Exception ex)
