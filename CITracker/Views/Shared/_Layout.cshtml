@@ -189,7 +189,7 @@
                         </ul>
                     </div>
                     <!-- Start::header-element -->
-                    <div class="header-element align-items-center">
+                    @* <div class="header-element align-items-center">
                         <!-- Start::header-link|switcher-icon -->
                         <div class="btn-list d-lg-none d-flex">
                             @if (String.IsNullOrEmpty(hca?.HttpContext?.Session.GetString("UserEmail")?.ToString()))
@@ -233,7 +233,7 @@
                         </div>
 
                         <!-- End::header-link|switcher-icon -->
-                    </div>
+                    </div> *@
                     <!-- End::header-element -->
                 </div>
                 <!-- End::header-content-right -->
@@ -342,7 +342,7 @@
                                 </li>
                             </ul>
                         </div>
-                        <div class="d-lg-flex d-none">
+                        @* <div class="d-lg-flex d-none">
                             <div class="btn-list d-lg-flex d-none mt-lg-2 mt-xl-0 mt-0">
                                 @if (String.IsNullOrEmpty(hca?.HttpContext?.Session.GetString("UserEmail")?.ToString()))
                                 {
@@ -386,7 +386,7 @@
                                     }
                                 }
                             </div>
-                        </div>
+                        </div> *@
                     </nav>
                     <!-- End::nav -->
                 </div>
