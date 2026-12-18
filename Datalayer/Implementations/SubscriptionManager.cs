@@ -44,9 +44,8 @@ namespace Datalayer.Implementations
         {
             try
             {
-                ResponseHandler<SubscriptionPlan> subsPlan = null;
-                //if (!_memoryCache.TryGetValue("SubscriptionPlans", out ResponseHandler<SubscriptionPlan> subsPlan))
-                //{
+                if (!_memoryCache.TryGetValue("SubscriptionPlans", out ResponseHandler<SubscriptionPlan> subsPlan))
+                {
                     using var dbConnection = await OpenConnectionAsync();
                     var resi = await _repository.GetListAsync<SubscriptionPlan>(dbConnection,
                         "Select * from SubscriptionPlan where IsActive = 1", CommandType.Text);
@@ -56,25 +55,24 @@ namespace Datalayer.Implementations
 
                         subsPlan = await Task.FromResult(new ResponseHandler<SubscriptionPlan>
                         {
-                StatusCode = (int)HttpStatusCode.OK,
-                Message = "Successful",
-                Result = resi
-                        });
+                            StatusCode = (int)HttpStatusCode.OK,
+                            Message = "Successful",
+                            Result = resi
+                        });                    
 
-                        //await _memoryCacheManager.SetCache("SubscriptionPlans", subsPlan);
-                        return await Task.FromResult(subsPlan);
+                        await _memoryCacheManager.SetCache("SubscriptionPlans", subsPlan);
                     }
                     else
                     {
                         return await Task.FromResult(new ResponseHandler<SubscriptionPlan>
                         {
-                StatusCode = (int)HttpStatusCode.NotFound,
-                Message = "Record not found"
+                            StatusCode = (int)HttpStatusCode.NotFound,
+                            Message = "Record not found"
                         });
                     }
-                //}
+                }
 
-                //return await Task.FromResult(subsPlan);
+                return await Task.FromResult(subsPlan);
 
             }
             catch (Exception ex)
