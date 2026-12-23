@@ -462,7 +462,7 @@ namespace CITracker.Controllers
                 {
                     //check if organization has existing mpSub
                     var isSubscribed = HttpContext.Session.GetString("OrganisationSubscriptionStatus");
-                    if (isSubscribed == "true")
+                    if (isSubscribed.ToLower() == "true")
                         return RedirectToAction("Index");
 
                     if (!String.IsNullOrEmpty(Subscribe) && !String.IsNullOrWhiteSpace(Subscribe))
