@@ -403,76 +403,103 @@
                             <div class="row d-flex align-items-center justify-content-center">
                                 @if (Model.Result != null)
                                 {
-                                    if (Model.Result.Any())
+                                    @if (Model.Result.Any())
                                     {
                                         var isOdd = Model.Result.Count() % 2 != 0;
                                         var middleIndex = Model.Result.Count() / 2;
+
+                                        // Each theme groups border, background, text, and button classes
+                                        var cardThemes = new[]
+                                        {
+                                                                new { Border = "border-info",      Bg = "bg-info",      Text = "text-info",      Btn = "btn-outline-info",      BtnSolid = "btn-info" },
+                                                                new { Border = "border-secondary", Bg = "bg-secondary", Text = "text-secondary", Btn = "btn-outline-secondary", BtnSolid = "btn-secondary" },
+                                                                new { Border = "border-primary",   Bg = "bg-primary",   Text = "text-primary",   Btn = "btn-outline-primary",   BtnSolid = "btn-primary" },
+                                                                new { Border = "border-warning",   Bg = "bg-warning",   Text = "text-warning",   Btn = "btn-outline-warning",   BtnSolid = "btn-warning" },
+                                                                new { Border = "border-success",   Bg = "bg-success",   Text = "text-success",   Btn = "btn-outline-success",   BtnSolid = "btn-success" },
+                                                                new { Border = "border-danger",    Bg = "bg-danger",    Text = "text-danger",    Btn = "btn-outline-danger",    BtnSolid = "btn-danger" }
+                                                                };
+
                                         for (var i = 0; i < Model.Result.Count(); i++)
                                         {
+                                            var theme = cardThemes[i % cardThemes.Length];
+
                                             if (i == middleIndex)
-                                            {
-                                                <div class="col-lg-3 col-xl-3 col-md-6 col-sm-12">
-                                                    @using (Html.BeginForm("Checkout", "Home", FormMethod.Post))
-                                                    {
-                                                        @Html.AntiForgeryToken()
-                                                        <div class="card border bg-primary border-primary pricing-card advanced reveal revealrotate">
-                                                            <div class="p-3 d-block text-justified bd-b-white-2">
-                                                                <p class="fs-18 fw-medium mb-1 pe-0">@Model.Result.ElementAt(i).Name<span class="badge bg-white text-primary float-end fw-normal">@SharedResource.MostPopular</span></p>
-                                                                <p class="text-justify fw-medium mb-1"> <span class="fs-30 me-2">$</span><span class="fs-30 me-1">@Math.Round((Model.Result.ElementAt(i).Amount / (Model.Result.ElementAt(i).NumberOfLicences * 12)), 2).ToString("N2")</span><span class="fs-13"><span class="op-0-5 text-20">@SharedResource.User</span>/@SharedResource.Month</span></p>
-                                                                <p class="fs-13 mb-2">@localizer[Model.Result.ElementAt(i).Description]</p>
-                                                                <p class="fs-13 mb-1">@SharedResource.BilledAnnually</p>
-                                                            </div>
-                                                            <div class="card-body py-2">
-                                                                <ul class="text-justify pricing-body ps-0 my-5">
-                                                                    <li><i class="mdi mdi-checkbox-marked-circle-outline text-primary p-2 fs-16"></i> <strong> @Model.Result.ElementAt(i).FreeTrialDuration @SharedResource.Days </strong> @SharedResource.FreeTrial </li>
-                                                                    <li><i class="mdi mdi-checkbox-marked-circle-outline text-primary p-2 fs-16"></i><strong> @Model.Result.ElementAt(i).NumberOfLicences </strong> @SharedResource.UserLicenses</li>
-                                                                    <li><i class="mdi mdi-checkbox-marked-circle-outline text-primary p-2 fs-16"></i><strong> @SharedResource.Unlimited </strong> @SharedResource.Projects</li>
-                                                                    <li><i class="mdi mdi-checkbox-marked-circle-outline text-primary p-2 fs-16"></i><strong> @SharedResource.Money </strong> @SharedResource.BackGuarantee</li>
-                                                                    <li class=""><i class="mdi mdi-checkbox-marked-circle-outline text-primary p-2 fs-16"></i><strong> 24/7</strong> @SharedResource.Support</li>
-                                                                </ul>
-                                                            </div>
-                                                            <div class="text-center border-top-0 p-3 d-grid"> <button type="submit" name="Subscribe" value="@Model.Result.ElementAt(i).Id" class="btn btn-lg btn-white text-primary"> <span class="ms-4 me-4">@SharedResource.Subscribe</span> </button> </div>
-                                                        </div>
-                                                    }
-                                                </div>
+                                            { 
+                                               <div class="col-lg-3 col-xl-3 col-md-6 col-sm-12">
+                                                   @using (Html.BeginForm("Checkout", "Home", FormMethod.Post))
+                                                   {
+                                                       @Html.AntiForgeryToken()
+                                                        <div class="card border @theme.Border @theme.Bg reveal revealrotate">
+                                                           <div class="p-3 d-block text-justified bd-b-white-2">
+                                                               <p class="fs-18 fw-medium mb-1 pe-0">
+                                                                   @Model.Result.ElementAt(i).Name
+                                                                   <span class="badge bg-white @theme.Text float-end fw-normal">@SharedResource.MostPopular</span>
+                                                               </p>
+                                                               <p class="text-justify fw-medium mb-1">
+                                                                   <span class="fs-30 me-2">$</span><span class="fs-30 me-1">@Math.Round((Model.Result.ElementAt(i).Amount / (Model.Result.ElementAt(i).NumberOfLicences * 12)), 2).ToString("N2")</span><span class="fs-13"><span class="op-0-5 text-20">@SharedResource.User</span>/@SharedResource.Month</span>
+                                                               </p>
+                                                               <p class="fs-13 mb-2">@localizer[Model.Result.ElementAt(i).Description]</p>
+                                                               <p class="fs-13 mb-1">@SharedResource.BilledAnnually</p>
+                                                           </div>
+                                                           <div class="card-body py-2">
+                                                               <ul class="text-justify pricing-body ps-0 my-5">
+                                                                   <li><i class="mdi mdi-checkbox-marked-circle-outline text-white p-2 fs-16"></i> <strong> @Model.Result.ElementAt(i).FreeTrialDuration @SharedResource.Days </strong> @SharedResource.FreeTrial </li>
+                                                                   <li><i class="mdi mdi-checkbox-marked-circle-outline text-white p-2 fs-16"></i><strong> @Model.Result.ElementAt(i).NumberOfLicences </strong> @SharedResource.UserLicenses</li>
+                                                                   <li><i class="mdi mdi-checkbox-marked-circle-outline text-white p-2 fs-16"></i><strong> @SharedResource.Unlimited </strong> @SharedResource.Projects</li>
+                                                                   <li><i class="mdi mdi-checkbox-marked-circle-outline text-white p-2 fs-16"></i><strong> @SharedResource.Money </strong> @SharedResource.BackGuarantee</li>
+                                                                   <li><i class="mdi mdi-checkbox-marked-circle-outline text-white p-2 fs-16"></i><strong> 24/7</strong> @SharedResource.Support</li>
+                                                               </ul>
+                                                           </div>
+                                                           <div class="text-center border-top-0 p-3 d-grid">
+                                                               <button type="submit" name="Subscribe" value="@Model.Result.ElementAt(i).Id" class="btn btn-lg btn-white @theme.Text">
+                                                                   <span class="ms-4 me-4">@SharedResource.Subscribe</span>
+                                                               </button>
+                                                           </div>
+                                                       </div>
+                                                   }
+                                               </div>
                                             }
-                                            else
+                                             else
                                             {
                                                 <div class="col-lg-3 col-xl-3 col-md-6 col-sm-12">
                                                     @using (Html.BeginForm("Checkout", "Home", FormMethod.Post))
                                                     {
                                                         @Html.AntiForgeryToken()
-                                                        <div class="card pricing-card reveal revealrotate">
+                                                        <div class="card border @theme.Border reveal revealrotate">
                                                             <div class="card-header d-block text-justified py-3">
                                                                 <p class="fs-18 fw-medium mb-1">@Model.Result.ElementAt(i).Name</p>
                                                                 @if (Model.Result.ElementAt(i).Name.Equals("Enterprise"))
                                                                 {
-                                                                    <p class="text-justify fw-medium mb-1"><span class="fs-13 mb-3 text-secondary">@SharedResource.StartingFrom </span> <span class="fs-30 me-2">$</span><span class="fs-30 me-1">@Math.Round((Model.Result.ElementAt(i).Amount / (Model.Result.ElementAt(i).NumberOfLicences * 12)), 2).ToString("N2")</span><span class="fs-13"><span class="op-0-5 text-muted text-20">@SharedResource.User</span>/@SharedResource.Month</span></p>
+                                                                    <p class="text-justify fw-medium mb-1"><span class="fs-13 mb-3 @theme.Text">@SharedResource.StartingFrom </span> <span class="fs-30 me-2">$</span><span class="fs-30 me-1">@Math.Round((Model.Result.ElementAt(i).Amount / (Model.Result.ElementAt(i).NumberOfLicences * 12)), 2).ToString("N2")</span><span class="fs-13"><span class="op-0-5 text-muted text-20">@SharedResource.User</span>/@SharedResource.Month</span></p>
                                                                 }
                                                                 else
                                                                 {
                                                                     <p class="text-justify fw-medium mb-1"> <span class="fs-30 me-2">$</span><span class="fs-30 me-1">@Math.Round((Model.Result.ElementAt(i).Amount / (Model.Result.ElementAt(i).NumberOfLicences * 12)), 2).ToString("N2")</span><span class="fs-13"><span class="op-0-5 text-muted text-20">@SharedResource.User</span>/@SharedResource.Month</span></p>
                                                                 }
                                                                 <p class="fs-13 mb-1">@localizer[Model.Result.ElementAt(i).Description]</p>
-                                                                <p class="fs-13 mb-3 text-secondary">@SharedResource.BilledAnnually</p>
+                                                                <p class="fs-13 mb-3 @theme.Text">@SharedResource.BilledAnnually</p>
                                                             </div>
                                                             <div class="card-body py-2">
                                                                 <ul class="text-justify pricing-body ps-0 mb-0">
-                                                                    <li><i class="mdi mdi-checkbox-marked-circle-outline p-2 fs-16 text-secondary"></i><strong> @Model.Result.ElementAt(i).FreeTrialDuration @SharedResource.Days </strong> @SharedResource.FreeTrial</li>
+                                                                    <li><i class="mdi mdi-checkbox-marked-circle-outline p-2 fs-16 @theme.Text"></i><strong> @Model.Result.ElementAt(i).FreeTrialDuration @SharedResource.Days </strong> @SharedResource.FreeTrial</li>
                                                                     @if (Model.Result.ElementAt(i).Name.Equals("Enterprise"))
                                                                     {
-                                                                        <li><i class="mdi mdi-checkbox-marked-circle-outline p-2 fs-16 text-secondary"></i><span class="fs-13 mb-3 text-secondary">@SharedResource.StartingFrom </span> <strong> @Model.Result.ElementAt(i).NumberOfLicences </strong> @SharedResource.UserLicenses </li>
+                                                                        <li><i class="mdi mdi-checkbox-marked-circle-outline p-2 fs-16 @theme.Text"></i><span class="fs-13 mb-3 @theme.Text">@SharedResource.StartingFrom </span> <strong> @Model.Result.ElementAt(i).NumberOfLicences </strong> @SharedResource.UserLicenses </li>
                                                                     }
                                                                     else
                                                                     {
-                                                                        <li><i class="mdi mdi-checkbox-marked-circle-outline p-2 fs-16 text-secondary"></i> <strong> @Model.Result.ElementAt(i).NumberOfLicences </strong> @SharedResource.UserLicenses </li>
+                                                                        <li><i class="mdi mdi-checkbox-marked-circle-outline p-2 fs-16 @theme.Text"></i> <strong> @Model.Result.ElementAt(i).NumberOfLicences </strong> @SharedResource.UserLicenses </li>
                                                                     }
-                                                                    <li><i class="mdi mdi-checkbox-marked-circle-outline p-2 fs-16 text-secondary"></i><strong> @SharedResource.Unlimited </strong> @SharedResource.Projects</li>
-                                                                    <li><i class="mdi mdi-checkbox-marked-circle-outline p-2 fs-16 text-secondary"></i><strong> @SharedResource.Money </strong> @SharedResource.BackGuarantee</li>
-                                                                    <li><i class="mdi mdi-checkbox-marked-circle-outline p-2 fs-16 text-secondary"></i><strong> 24/7</strong> @SharedResource.Support</li>
+                                                                    <li><i class="mdi mdi-checkbox-marked-circle-outline p-2 fs-16 @theme.Text"></i><strong> @SharedResource.Unlimited </strong> @SharedResource.Projects</li>
+                                                                    <li><i class="mdi mdi-checkbox-marked-circle-outline p-2 fs-16 @theme.Text"></i><strong> @SharedResource.Money </strong> @SharedResource.BackGuarantee</li>
+                                                                    <li><i class="mdi mdi-checkbox-marked-circle-outline p-2 fs-16 @theme.Text"></i><strong> 24/7</strong> @SharedResource.Support</li>
                                                                 </ul>
                                                             </div>
-                                                            <div class="card-footer text-center border-top-0 py-3 d-grid"> <button type="submit" name="Subscribe" value="@Model.Result.ElementAt(i).Id" class="btn btn-lg btn-outline-secondary"> <span class="ms-4 me-4">@SharedResource.Subscribe</span> </button> </div>
+                                                            <div class="card-footer text-center border-top-0 py-3 d-grid">
+                                                                <button type="submit" name="Subscribe" value="@Model.Result.ElementAt(i).Id" class="btn btn-lg @theme.Btn">
+                                                                    <span class="ms-4 me-4">@SharedResource.Subscribe</span>
+                                                                </button>
+                                                            </div>
                                                         </div>
                                                     }
                                                 </div>

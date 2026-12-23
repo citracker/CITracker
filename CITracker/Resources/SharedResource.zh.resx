@@ -2220,4 +2220,7 @@
   <data name="SetupAdministratorsNote" xml:space="preserve">
     <value>使用 Ctrl 或 Command 键选择多个用户以设置多位管理员。请注意，只有被选中的用户才会成为管理员。</value>
   </data>
+  <data name="CreateAccountStartFreeTrial" xml:space="preserve">
+    <value>创建账户并开始免费试用</value>
+  </data>
 </root>
