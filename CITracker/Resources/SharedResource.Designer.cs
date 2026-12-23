@@ -1643,6 +1643,15 @@ namespace CITracker.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Create Account &amp; Start Free Trial.
+        /// </summary>
+        public static string CreateAccountStartFreeTrial {
+            get {
+                return ResourceManager.GetString("CreateAccountStartFreeTrial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Create CI Project.
         /// </summary>
         public static string CreateCIProject {

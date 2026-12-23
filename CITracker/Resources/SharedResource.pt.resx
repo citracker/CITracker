@@ -2220,4 +2220,7 @@
   <data name="SetupAdministratorsNote" xml:space="preserve">
     <value>Selecione vários administradores usando as teclas Ctrl ou Command para escolher vários usuários. Nota: apenas os usuários selecionados serão administradores.</value>
   </data>
+  <data name="CreateAccountStartFreeTrial" xml:space="preserve">
+    <value>Criar conta e iniciar teste gratuito</value>
+  </data>
 </root>
