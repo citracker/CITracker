@@ -2223,4 +2223,7 @@
   <data name="CreateAccountStartFreeTrial" xml:space="preserve">
     <value>创建账户并开始免费试用</value>
   </data>
+  <data name="NoteNoPaymentRequired" xml:space="preserve">
+    <value>您将被重定向至安全的 Stripe 结账页面以激活您的 30 天免费试用。开始试用无需提供信用卡或付款详情。只有在试用期结束后才会向您收费。</value>
+  </data>
 </root>
