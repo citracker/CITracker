@@ -2223,4 +2223,7 @@
   <data name="CreateAccountStartFreeTrial" xml:space="preserve">
     <value>Create Account &amp; Start Free Trial</value>
   </data>
+  <data name="NoteNoPaymentRequired" xml:space="preserve">
+    <value>You will be redirected to a secure Stripe Checkout page to activate your 30-day free trial. No credit card or payment details are required to begin your trial. You will only be billed after your trial ends.</value>
+  </data>
 </root>

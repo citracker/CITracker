@@ -2223,4 +2223,7 @@
   <data name="CreateAccountStartFreeTrial" xml:space="preserve">
     <value>Account aanmaken en gratis proefperiode starten</value>
   </data>
+  <data name="NoteNoPaymentRequired" xml:space="preserve">
+    <value>U wordt doorgestuurd naar een beveiligde Stripe Checkout-pagina om uw gratis proefperiode van 30 dagen te activeren. Er zijn geen creditcard- of betaalgegevens nodig om uw proefperiode te starten. U wordt pas gefactureerd nadat uw proefperiode is afgelopen.</value>
+  </data>
 </root>

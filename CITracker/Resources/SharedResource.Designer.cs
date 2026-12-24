@@ -3824,6 +3824,15 @@ namespace CITracker.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You will be redirected to a secure Stripe Checkout page to activate your 30-day free trial. No credit card or payment details are required to begin your trial. You will only be billed after your trial ends..
+        /// </summary>
+        public static string NoteNoPaymentRequired {
+            get {
+                return ResourceManager.GetString("NoteNoPaymentRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Note: Payment integration requires server-side endpoints to create payment sessions (Stripe/Square). This demo will call placeholder endpoints..
         /// </summary>
         public static string NotePaymentIntegrationRequiresServerSideEndpoints {
