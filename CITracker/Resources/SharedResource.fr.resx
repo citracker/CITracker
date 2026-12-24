@@ -2223,4 +2223,7 @@
   <data name="CreateAccountStartFreeTrial" xml:space="preserve">
     <value>Créer un compte et démarrer l'essai gratuit</value>
   </data>
+  <data name="NoteNoPaymentRequired" xml:space="preserve">
+    <value>Vous serez redirigé vers une page de paiement Stripe sécurisée pour activer votre essai gratuit de 30 jours. Aucune carte de crédit ni aucun détail de paiement ne sont requis pour commencer votre essai. Vous ne serez facturé qu'à la fin de votre période d'essai.</value>
+  </data>
 </root>

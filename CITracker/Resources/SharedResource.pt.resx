@@ -2223,4 +2223,7 @@
   <data name="CreateAccountStartFreeTrial" xml:space="preserve">
     <value>Criar conta e iniciar teste gratuito</value>
   </data>
+  <data name="NoteNoPaymentRequired" xml:space="preserve">
+    <value>Você será redirecionado para uma página segura de checkout da Stripe para ativar seu teste gratuito de 30 dias. Não são necessários cartão de crédito ou dados de pagamento para iniciar o teste. Você só será cobrado após o término do período de teste.</value>
+  </data>
 </root>

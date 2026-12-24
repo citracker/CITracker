@@ -2223,4 +2223,7 @@
   <data name="CreateAccountStartFreeTrial" xml:space="preserve">
     <value>إنشاء حساب وبدء التجربة المجانية</value>
   </data>
+  <data name="NoteNoPaymentRequired" xml:space="preserve">
+    <value>سيتم توجيهك إلى صفحة الدفع الآمنة الخاصة بـ Stripe لتفعيل تجربتك المجانية لمدة 30 يوماً. لا يُشترط إدخال بطاقة ائتمان أو بيانات دفع لبدء التجربة. لن يتم محاسبتك إلا بعد انتهاء الفترة التجريبية.</value>
+  </data>
 </root>
